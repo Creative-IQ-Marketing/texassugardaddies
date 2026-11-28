@@ -8,10 +8,16 @@ import {
   SITE_URL,
   toCanonical,
 } from "./seo-catalog.mjs";
+import { fillRoot, renderRoute } from "./ssr-render.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = process.argv[2] ?? join(root, "dist");
 const shell = readFileSync(join(distDir, "index.html"), "utf8");
+// Later prerender steps need the untouched shell (empty root), so keep a
+// copy outside dist before the home page is written over it.
+const shellCache = join(distDir, "..", "node_modules", ".cache", "prerender-shell.html");
+mkdirSync(dirname(shellCache), { recursive: true });
+writeFileSync(shellCache, shell, "utf8");
 
 function setMeta(html, attr, key, content) {
   const re = new RegExp(
@@ -110,8 +116,11 @@ function injectPageSeo(html, page) {
   return next.replace("</head>", `    ${ldTag}\n  </head>`);
 }
 
+let rendered = 0;
 for (const page of SEO_PAGES) {
-  const html = injectPageSeo(shell, page);
+  const markup = page.noindex ? "" : await renderRoute(page.path);
+  if (markup) rendered += 1;
+  const html = fillRoot(injectPageSeo(shell, page), markup);
   if (page.path === "/") {
     writeFileSync(join(distDir, "index.html"), html, "utf8");
   } else {
@@ -121,7 +130,7 @@ for (const page of SEO_PAGES) {
   }
 }
 
-console.log(`Prerendered ${SEO_PAGES.length} route HTML shells into dist/`);
+console.log(`Prerendered ${SEO_PAGES.length} route HTML shells into dist/ (${rendered} with page content)`);
 
 function escapeAttr(value) {
   return String(value)

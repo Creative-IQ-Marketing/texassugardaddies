@@ -7,7 +7,12 @@ import "@fontsource/fraunces/700.css";
 import "./input.css";
 import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
+const rootEl = document.getElementById("root");
+// Drop the build-time markup marker (see scripts/ssr-render.mjs); the app
+// renders the same page fresh.
+rootEl.removeAttribute("data-ssr");
+
+createRoot(rootEl).render(
   <StrictMode>
     <App />
   </StrictMode>

@@ -5,7 +5,9 @@ export default function SEO({
   description = "San Antonio's premier bakery & catering since 2017. Custom cakes, wedding cakes, corporate catering, event venue up to 150 guests. Call (210) 281-1415.",
   keywords = "San Antonio bakery, bakery San Antonio TX, best bakery San Antonio, bakery near me San Antonio, custom cakes San Antonio, custom birthday cakes San Antonio, birthday cake San Antonio, birthday cake delivery San Antonio, wedding cakes San Antonio, wedding cakes San Antonio TX, cake delivery San Antonio, quinceañera cakes San Antonio, anniversary cakes San Antonio, baby shower cakes San Antonio, specialty cakes San Antonio, custom cake shop San Antonio, cupcakes San Antonio, custom cookies San Antonio, sugar cookies San Antonio, desserts San Antonio, baked goods San Antonio, bakery catering San Antonio, catering San Antonio TX, catering company San Antonio, caterer San Antonio TX, wedding catering San Antonio, corporate catering San Antonio, event catering San Antonio, party catering San Antonio, dessert catering San Antonio, catering services San Antonio, catering near me San Antonio, event venue San Antonio, party venue San Antonio TX, event space San Antonio, wedding venue San Antonio TX, venue rental San Antonio TX, private event venue San Antonio, birthday party venue San Antonio, corporate event venue San Antonio, event space rental San Antonio, lunch cafe San Antonio, grab and go cafe San Antonio",
   ogImage = "/og-image.jpg",
-  canonical = window.location.origin + window.location.pathname,
+  canonical = typeof window === "undefined"
+    ? "https://texassugardaddies.com/"
+    : window.location.origin + window.location.pathname,
 }) {
   useEffect(() => {
     document.title = title;
