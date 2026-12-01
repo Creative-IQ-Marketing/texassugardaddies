@@ -1,6 +1,7 @@
 import logo from "../assets/logo_new_tss.webp";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { useScrollToElement } from "../hooks/useScrollToElement";
+import { Xmas } from "../seasonal";
 
 const NAV_LINKS = [
   { label: "Menu", section: "menu" },
@@ -32,7 +33,7 @@ export default function Header() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-6 md:pt-5">
-      <div className="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-lg shadow-slate-900/10 md:gap-4 md:px-5 md:py-2.5">
+      <div className="pointer-events-auto relative mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 shadow-lg shadow-slate-900/10 md:gap-4 md:px-5 md:py-2.5">
         <button
           onClick={(e) => handleNavClick(e, "hero")}
           className="shrink-0 cursor-pointer border-none bg-transparent p-0"
@@ -76,11 +77,14 @@ export default function Header() {
 
           <button
             onClick={(e) => handleNavClick(e, "contact")}
-            className="cursor-pointer rounded-full border-none bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-600 md:px-5 md:py-2.5"
+            className="relative cursor-pointer rounded-full border-none bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-600 md:px-5 md:py-2.5"
           >
+            <Xmas part="ButtonSnow" seed={5} inset={12} />
             Get Your Quote
           </button>
         </div>
+        <Xmas part="HeaderSnow" />
+        <Xmas part="HeaderLights" />
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { useScrollToElement } from "../hooks/useScrollToElement";
+import { Xmas } from "../seasonal";
 
 const HeroGallery = lazy(() => import("./HeroGallery.jsx"));
 
@@ -43,6 +44,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/55 to-slate-950/92" />
         <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-black/25" />
       </div>
+      <Xmas part="HeroSnow" />
 
       <div className="relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[88rem] items-center px-6 pb-16 pt-28 lg:px-12 lg:pt-32">
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-10">
@@ -71,8 +73,9 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={(e) => handleScroll(e, "contact")}
-                className="cursor-pointer rounded-full border-none bg-[var(--brand-blue)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-900/30 transition-colors hover:bg-blue-600"
+                className="relative cursor-pointer rounded-full border-none bg-[var(--brand-blue)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-900/30 transition-colors hover:bg-blue-600"
               >
+                <Xmas part="ButtonSnow" seed={9} inset={20} />
                 Order Catering or Bakery
               </button>
               <button

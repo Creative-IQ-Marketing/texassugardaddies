@@ -8,6 +8,7 @@ import {
 } from "react-icons/fa";
 import { useScrollToElement } from "../hooks/useScrollToElement";
 import contactData from "../data/contact.json";
+import { Xmas } from "../seasonal";
 
 const SOCIAL_ICONS = [
   {
@@ -45,7 +46,8 @@ export default function Footer() {
   const email = getContactInfo("email");
 
   return (
-    <footer className="bg-slate-800 text-slate-300 font-sans">
+    <footer className="relative bg-slate-800 text-slate-300 font-sans">
+      <Xmas part="FooterSnow" />
       {/* Top Section */}
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">

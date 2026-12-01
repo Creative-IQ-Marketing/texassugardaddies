@@ -7,6 +7,7 @@ import servicesData from "../data/services.json";
 import { useScrollToElement } from "../hooks/useScrollToElement";
 import OptimizedImage from "./ui/OptimizedImage";
 import SectionHeading from "./ui/SectionHeading";
+import { Xmas } from "../seasonal";
 
 const imageMap = {
   "cake.jpg": cakeImg,
@@ -72,7 +73,8 @@ function ServiceCard({ title, desc, img, btn, link, index }) {
 
 export default function Services() {
   return (
-    <section className="py-20 bg-white" id="services" data-section="services">
+    <section className="relative py-20 bg-white" id="services" data-section="services">
+      <Xmas part="Baubles" side="right" set="a" />
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           title={servicesData.title}

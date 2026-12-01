@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import daddies from "../assets/daddies.webp";
 import OptimizedImage from "./ui/OptimizedImage";
 import SectionHeading from "./ui/SectionHeading";
+import { Xmas } from "../seasonal";
 
 const HIGHLIGHTS = [
   {
@@ -37,6 +38,7 @@ export default function Intro() {
       id="intro"
       data-section="intro"
     >
+      <Xmas part="SeamDrift" />
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         <SectionHeading
           eyebrow="Our Story"

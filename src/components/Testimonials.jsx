@@ -1,6 +1,7 @@
 import React from "react";
 import testimonialsData from "../data/testimonials.json";
 import SectionHeading from "./ui/SectionHeading";
+import { Xmas } from "../seasonal";
 
 function TestimonialCard({ rating, quote, name, role }) {
   return (
@@ -27,7 +28,8 @@ function TestimonialCard({ rating, quote, name, role }) {
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-gray-50">
+    <section className="relative py-24 bg-gray-50">
+      <Xmas part="Baubles" side="right" set="b" offset={64} />
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           title={testimonialsData.title}

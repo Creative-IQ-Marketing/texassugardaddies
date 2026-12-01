@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Truck, Utensils, Plus, Phone } from "lucide-react";
 import menuData from "../data/menu.json";
 import SectionHeading from "./ui/SectionHeading";
+import { Xmas } from "../seasonal";
 
 export default function RestaurantMenu() {
   const [activeCategory, setActiveCategory] = useState(
@@ -13,7 +14,8 @@ export default function RestaurantMenu() {
     menuData.categories.find((cat) => cat.id === activeCategory)?.items || [];
 
   return (
-    <section className="py-20 bg-white" id="menu" data-section="menu">
+    <section className="relative py-20 bg-white" id="menu" data-section="menu">
+      <Xmas part="Baubles" side="left" set="b" />
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           title={menuData.title}

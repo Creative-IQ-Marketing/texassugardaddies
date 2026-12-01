@@ -1,0 +1,119 @@
+/* Texas Sugar Daddies: red, white and blue Christmas. One curve throughout. */
+:root {
+  --xm-ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --xm-icing: #fffaf2;
+}
+
+/* Burst when the gift lid pops */
+.xm-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+}
+.xm-burst span {
+  position: absolute;
+  width: 4px;
+  height: 11px;
+  border-radius: 2px;
+  margin: -5px 0 0 -2px;
+}
+.xm-burst span.xm-burst-star {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 0;
+  background: currentColor !important;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Gift popup */
+.xm-giftbox.is-drop {
+  animation: xm-gift-drop 900ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
+}
+.xm-giftbox.is-leaving {
+  animation: xm-gift-leave 500ms var(--xm-ease) both;
+}
+@keyframes xm-gift-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-180px) rotate(-6deg) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(8px) rotate(2deg) scale(1);
+  }
+  100% {
+    transform: translateY(0) rotate(0) scale(1);
+  }
+}
+@keyframes xm-gift-leave {
+  to {
+    opacity: 0;
+    transform: translateY(70px) scale(0.85);
+  }
+}
+.xm-lid {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  transition:
+    transform 520ms var(--xm-ease),
+    opacity 520ms ease 140ms;
+}
+.xm-lid.is-off {
+  transform: translate(-26px, -92px) rotate(-24deg);
+  opacity: 0;
+}
+.xm-giftcard {
+  opacity: 0;
+  transform: translateY(110px) scale(0.5);
+  pointer-events: none;
+}
+.xm-giftcard.is-in {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 700ms cubic-bezier(0.34, 1.25, 0.5, 1),
+    opacity 300ms ease;
+}
+.xm-giftcard.is-done {
+  transition: none;
+}
+
+/* Holiday mosaic: a quiet fade and rise, Apple-style */
+.tss-tile {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 900ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 1100ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.tss-tile.is-in {
+  opacity: 1;
+  transform: none;
+}
+.tss-wrapped {
+  transform: scale(0.94);
+  transition: transform 1400ms cubic-bezier(0.25, 0.1, 0.25, 1) 250ms;
+}
+.tss-tile.is-in .tss-wrapped {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tss-tile,
+  .tss-wrapped {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .xm-giftbox.is-drop,
+  .xm-giftbox.is-leaving {
+    animation: none;
+  }
+  .xm-lid,
+  .xm-giftcard.is-in {
+    transition: none;
+  }
+}

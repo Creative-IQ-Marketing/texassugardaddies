@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
 import SEO from "./components/SEO.jsx";
 import StructuredData from "./components/StructuredData.jsx";
+import { Xmas } from "./seasonal";
 
 const Intro = lazy(() => import("./components/Intro.jsx"));
 const Services = lazy(() => import("./components/Services.jsx"));
@@ -27,6 +28,7 @@ function App() {
         <Schedules />
         <RestaurantMenu />
         <Testimonials />
+        <Xmas part="HolidayMosaic" />
         <Contact />
         <Footer />
       </Suspense>

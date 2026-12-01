@@ -3,8 +3,11 @@ import { X } from "lucide-react";
 import { submitToGHL } from "../services/ghl";
 import { trackEvent } from "../services/analytics";
 import { Gift } from "lucide-react";
+import { Xmas } from "../seasonal";
+import { useSeason } from "../seasonal/season";
 
 export default function WelcomePopup() {
+  const season = useSeason();
   const [isVisible, setIsVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
@@ -84,9 +87,8 @@ export default function WelcomePopup() {
 
   if (!isVisible) return null;
 
-  return (
-    <div className="fixed inset-0 bg-black/40 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm animate-fadeIn overflow-y-auto">
-      <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl md:rounded-3xl shadow-2xl max-w-lg w-full relative animate-slideUp overflow-hidden my-auto">
+  const card = (
+      <div className={`bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl md:rounded-3xl shadow-2xl max-w-lg w-full relative overflow-hidden my-auto ${season ? "" : "animate-slideUp"}`}>
         {/* Close Button - optimized for mobile & desktop */}
         <button
           onClick={handleClose}
@@ -97,6 +99,9 @@ export default function WelcomePopup() {
         </button>
 
         {/* Banner */}
+        {season ? (
+          <Xmas part="GiftBanner">Free Delivery for orders $10+</Xmas>
+        ) : (
         <div className="bg-gray-800 text-white py-3 px-4 md:px-6 text-center font-bold text-base md:text-lg flex items-center justify-center gap-2">
           <span className="text-xl md:text-2xl">
             <Gift className="w-5 h-5 md:w-6 md:h-6" />
@@ -105,6 +110,7 @@ export default function WelcomePopup() {
             Free Delivery for orders $10+
           </span>
         </div>
+        )}
 
         {/* Content */}
         <div className="px-5 py-5 md:px-8 md:py-8">
@@ -181,6 +187,11 @@ export default function WelcomePopup() {
           </form>
         </div>
       </div>
+  );
+
+  return (
+    <div className="fixed inset-0 bg-black/40 z-[9999] flex items-center justify-center p-4 backdrop-blur-sm animate-fadeIn overflow-y-auto">
+      {season ? <Xmas part="GiftReveal">{card}</Xmas> : card}
 
       <style jsx>{`
         @keyframes fadeIn {

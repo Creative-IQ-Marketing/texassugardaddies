@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <!-- Build-time page content is for crawlers; the app replaces it on mount. -->
     <style>#root[data-ssr]{visibility:hidden}</style>
+    <!-- Christmas layer: on Dec 1 - Jan 6 (San Antonio time). ?season=xmas previews, ?season=off hides. -->
+    <script>(function(){try{var k="tss-season",q=new URLSearchParams(location.search).get("season");if(q==="xmas"||q==="off")sessionStorage.setItem(k,q);var o=sessionStorage.getItem(k),p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"numeric",day:"numeric"}).formatToParts(new Date()),v=function(t){return+p.find(function(x){return x.type===t}).value},m=v("month"),d=v("day"),on=o?o==="xmas":m===12||(m===1&&d<=6);if(on)document.documentElement.setAttribute("data-season","xmas")}catch(e){}})()</script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
